@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================
+     Constructora Nicolás de la Cruz — página única (dirección D, nocturna)
+     Subir a la raíz del repo y activar GitHub Pages.
+
+     DATOS REALES: nombre y teléfono.
+     REVISAR CON DIEGO ANTES DE PUBLICAR:
+       · correo de contacto · las 6 obras · las cifras
+       · horario de atención
+
+     FOTOS: portada = paisaje real de Mendoza (Unsplash, licencia libre).
+       Obras = fotos ilustrativas de Unsplash, marcadas como tales en la página.
+       Cuando Diego mande fotos de sus obras: guardarlas en img/, cambiar el src,
+       el alt y borrar el <span class="ilustrativa">.
+     FOTOS DEFINITIVAS:
+       img/portada.jpg   horizontal, 16:9, ~1600x900  → hero y og:image
+       img/obra-1.jpg … img/obra-6.jpg   4:3, ~1200x900
+       Actualizar el alt de cada foto con lo que se ve de verdad.
+
+     OBRAS EN CELULAR: carrusel con deslizamiento lateral.
+     En pantallas anchas pasa a grilla sola, sin JavaScript.
+     ============================================================ -->
+<title>Constructora Nicolás de la Cruz — Obra nueva y remodelación en Mendoza</title>
+<meta name="description" content="Diego Nicolás de la Cruz. Más de 20 años en obra nueva, ampliaciones, remodelación integral y obra civil en el Gran Mendoza. Visita y presupuesto sin costo.">
+<meta name="author" content="Diego Nicolás de la Cruz">
+<link rel="canonical" href="https://oficinavirtual01.github.io/nicolasdelacruz/">
+<meta property="og:title" content="Constructora Nicolás de la Cruz">
+<meta property="og:description" content="Obra nueva, ampliaciones y remodelación en el Gran Mendoza. Más de 20 años de oficio.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://unsplash.com/photos/k6oQQl_OYKU/download?w=1200">
+<meta name="theme-color" content="#12132a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (sistema Nocturne) ---------- */
+:root{
+  --color-bg:#12132a;
+  --color-surface:#1f2142;
+  --color-text:#e9e9ed;
+  --color-accent:#8f7cff;
+  --color-divider:color-mix(in srgb,#e9e9ed 16%,transparent);
+
+  --color-neutral-300:#cfd3e5;
+  --color-neutral-400:#b2b6ca;
+  --color-neutral-500:#9397ab;
+  --color-neutral-700:#595d6c;
+  --color-neutral-800:#3f424d;
+  --color-neutral-900:#292b31;
+
+  --color-accent-300:#d9d2ff;
+  --color-accent-400:#b9abff;
+  --color-accent-700:#5d5294;
+  --color-accent-800:#3d2f8a;
+  --color-accent-900:#2c2266;
+
+  --color-section:#3a2fd0;
+  --color-section-glow:#6a4dff;
+  --color-section-ghost:#8b74ff;
+  --color-ladrillo:#ff8a5b;
+  --wa:#25d366;
+  --wa-vivo:#3ee07a;
+  --wa-oscuro:#0b2e1a;
+
+  --font:"Inter",system-ui,sans-serif;
+  --radius-sm:4px;
+  --radius-md:8px;
+  --radius-lg:14px;
+  --shadow-md:0 0 0 1px #595d6c,0 6px 18px rgba(0,0,0,.55);
+
+  --ancho:1140px;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+h1,h2,h3{font-family:var(--font);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+a{color:var(--color-accent-400);text-underline-offset:3px}
+a:hover{color:var(--color-accent-300)}
+img{display:block;max-width:100%;height:auto}
+figure{margin:0}
+::selection{background:color-mix(in srgb,var(--color-accent) 30%,transparent)}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--color-accent-400);outline-offset:3px;border-radius:var(--radius-sm)}
+
+.env{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 20px}
+section{padding:60px 0;scroll-margin-top:56px}
+.salto{position:absolute;left:-9999px;top:0;background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-accent);padding:12px 18px;z-index:60;border-radius:var(--radius-md);text-decoration:none}
+.salto:focus{left:8px;top:8px}
+
+/* filete que se desvanece en las puntas */
+.filete{height:1px;border:0;margin:0;background:linear-gradient(to right,transparent,var(--color-divider) 48px,var(--color-divider) calc(100% - 48px),transparent)}
+
+.rotulo{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-300);margin-bottom:14px}
+.rotulo::before{content:"";width:18px;height:2px;background:var(--color-accent)}
+
+.titulo{font-size:clamp(30px,7vw,46px);margin-bottom:12px;text-wrap:balance}
+.bajada{color:var(--color-neutral-400);max-width:50ch;margin-bottom:32px;text-wrap:pretty}
+
+/* fondo del hueco mientras falta la foto */
+.hueco{background-color:var(--color-surface);background-image:linear-gradient(var(--color-neutral-900) 1px,transparent 1px),linear-gradient(90deg,var(--color-neutral-900) 1px,transparent 1px);background-size:22px 22px}
+.lighten{mix-blend-mode:lighten}
+
+/* ---------- Botones: contorno, nunca relleno ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-family:var(--font);font-weight:500;font-size:17px;text-decoration:none;transition:background .15s ease,border-color .15s ease}
+.btn:hover{background:color-mix(in srgb,var(--color-text) 7%,transparent);color:var(--color-text)}
+.btn:active{background:color-mix(in srgb,var(--color-text) 14%,transparent)}
+.btn-principal{border-color:var(--color-accent);color:var(--color-accent-300);box-shadow:0 0 24px -6px color-mix(in srgb,var(--color-accent) 55%,transparent)}
+.btn-principal:hover{background:color-mix(in srgb,var(--color-accent) 14%,transparent);color:var(--color-accent-300)}
+.btn-principal:active{background:color-mix(in srgb,var(--color-accent) 24%,transparent)}
+.btn svg{flex:none}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:var(--wa-oscuro);font-weight:600}
+.btn-wa:hover{background:var(--wa-vivo);border-color:var(--wa-vivo);color:var(--wa-oscuro)}
+.btn-wa:active{background:var(--wa)}
+
+/* ---------- Barra ---------- */
+.barra{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--color-bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.barra .env{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.barra-nombre{font-weight:500;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.barra-nombre span{color:var(--color-neutral-500)}
+.barra-cta{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--wa);border-radius:var(--radius-md);background:var(--wa);color:var(--wa-oscuro);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.barra-cta:hover{background:var(--wa-vivo);color:var(--wa-oscuro)}
+
+/* ---------- Hero: la obra de noche ---------- */
+.hero{position:relative;padding:36px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;z-index:0;width:620px;height:620px;right:-260px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-accent) 26%,transparent),transparent);pointer-events:none}
+.hero .env{position:relative;z-index:1}
+.marca{font-size:clamp(44px,12.5vw,104px);line-height:.94;letter-spacing:-.04em;margin-bottom:20px}
+.marca span{display:block;background:linear-gradient(90deg,var(--color-accent-400),var(--color-ladrillo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-linea{font-size:clamp(18px,4.4vw,21px);color:var(--color-neutral-300);max-width:34ch;margin-bottom:28px;text-wrap:pretty}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.hero-foto-marco{position:relative;margin-top:40px}
+.hero-foto{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-lg)}
+.hero-foto-marco::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,var(--color-bg));border-radius:0 0 var(--radius-lg) var(--radius-lg);pointer-events:none}
+/* recorrido: los barrios como estaciones */
+.recorrido{list-style:none;margin:-28px 0 0;padding:0 0 8px;position:relative;z-index:2;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.recorrido::-webkit-scrollbar{display:none}
+.recorrido li{flex:none;font-size:13px;color:var(--color-neutral-300);padding:6px 12px;border:1px solid var(--color-divider);border-radius:40px;background:color-mix(in srgb,var(--color-bg) 70%,transparent)}
+
+/* ---------- Banda de cifras (único campo saturado) ---------- */
+.banda-cifras{background:radial-gradient(120% 140% at 0% 0%,var(--color-section-glow),var(--color-section) 60%);padding:34px 0}
+.cifras{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 16px}
+.cifra strong{display:block;font-size:clamp(34px,9vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.cifra span{display:block;margin-top:6px;font-size:14px;color:#efeaff}
+
+/* ---------- Servicios ---------- */
+.servicios{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.servicio{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:20px 0;position:relative}
+.servicio::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(to right,var(--color-divider),var(--color-divider) calc(100% - 48px),transparent)}
+.servicio-n{font-size:13px;color:var(--color-ladrillo);font-variant-numeric:tabular-nums;padding-top:5px}
+.servicio h3{font-size:21px;margin-bottom:4px}
+.servicio p{color:var(--color-neutral-400);max-width:46ch;text-wrap:pretty}
+
+/* ---------- Obras: carrusel en celular, grilla en desktop ---------- */
+.obras-cabeza{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.obras-pista{font-size:14px;color:var(--color-neutral-500);white-space:nowrap;margin-bottom:34px}
+.obras{list-style:none;margin:0 -20px;padding:0 20px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:thin;scrollbar-color:var(--color-neutral-700) transparent}
+.obra{scroll-snap-align:start;position:relative;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:0 0 0 1px var(--color-neutral-800);overflow:hidden}
+.obra-foto{width:100%;aspect-ratio:4/3;object-fit:cover}
+.obra figure{position:relative}
+.ilustrativa{position:absolute;top:10px;left:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--color-bg) 78%,transparent);color:var(--color-neutral-300)}
+.obra figcaption{padding:14px 16px 16px}
+.obra-n{font-size:12px;letter-spacing:.08em;color:var(--color-accent-400);font-variant-numeric:tabular-nums}
+.obra-nombre{font-size:19px;font-weight:500;line-height:1.2;margin-top:4px;letter-spacing:-.01em}
+.obra-datos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.obra-datos span{font-size:13px;color:var(--color-neutral-300);padding:2px 9px;border-radius:var(--radius-sm);background:var(--color-neutral-900)}
+.obra-datos .m2{background:color-mix(in srgb,var(--color-ladrillo) 18%,transparent);color:var(--color-ladrillo)}
+
+/* ---------- Nosotros ---------- */
+.nosotros{display:grid;gap:28px}
+.nosotros-texto p{color:var(--color-neutral-300);max-width:54ch;text-wrap:pretty}
+.nosotros-texto p+p{margin-top:14px}
+.firma{border-left:2px solid var(--color-accent);padding:4px 0 4px 16px;align-self:start}
+.firma strong{display:block;font-size:20px;font-weight:500}
+.firma span{font-size:14px;color:var(--color-neutral-400)}
+
+/* ---------- Testimonios ---------- */
+.citas{display:grid;gap:14px}
+blockquote{margin:0;padding:22px 20px;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:0 0 0 1px var(--color-neutral-800)}
+blockquote p{font-size:19px;line-height:1.45;letter-spacing:-.01em;text-wrap:pretty}
+blockquote footer{margin-top:12px;font-size:14px;color:var(--color-neutral-400)}
+
+/* ---------- Contacto ---------- */
+.contacto{position:relative;overflow:hidden}
+.contacto::before{content:"";position:absolute;width:560px;height:560px;left:-240px;bottom:-280px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--color-accent) 20%,transparent),transparent);pointer-events:none}
+.contacto .env{position:relative}
+.datos{display:grid;gap:0;margin-top:34px}
+.dato{padding:14px 0;position:relative}
+.dato::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(to right,var(--color-divider),var(--color-divider) calc(100% - 48px),transparent)}
+.dato b{display:block;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500);margin-bottom:2px}
+.dato a,.dato span{font-size:19px;color:var(--color-text);text-decoration:none;word-break:break-word}
+.dato a:hover{color:var(--color-accent-300)}
+
+/* ---------- Pie y botón flotante ---------- */
+.pie{padding:22px 0 96px;font-size:14px;color:var(--color-neutral-500)}
+.pie .env{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.flotante{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:12px 20px;border-radius:40px;background:var(--wa);color:var(--wa-oscuro);font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 26px -4px color-mix(in srgb,var(--wa) 60%,transparent)}
+.flotante:hover{background:var(--wa-vivo);color:var(--wa-oscuro)}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (min-width:600px){
+  .cifras{grid-template-columns:repeat(4,1fr)}
+  .obras{grid-auto-columns:56%}
+}
+@media (min-width:720px){
+  body{font-size:18px}
+  .env{padding:0 28px}
+  section{padding:84px 0}
+  .servicios{grid-template-columns:1fr 1fr;column-gap:40px}
+  .citas{grid-template-columns:repeat(3,1fr)}
+  .datos{grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .nosotros{grid-template-columns:1.4fr 1fr;gap:56px}
+}
+@media (min-width:960px){
+  section{padding:100px 0}
+  .hero{padding-top:64px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+  .hero-foto-marco{margin-top:0}
+  .hero-foto{aspect-ratio:4/3}
+  .recorrido{margin-top:28px;flex-wrap:wrap}
+  .obras-pista{display:none}
+  .obras{margin:0;padding:0;overflow:visible;grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:18px}
+  .obra:first-child{grid-column:span 2;grid-row:span 2}
+  .obra:first-child .obra-nombre{font-size:26px}
+  .pie{padding-bottom:24px}
+}
+</style>
+</head>
+<body>
+
+<a class="salto" href="#servicios">Ir al contenido</a>
+
+<header class="barra">
+  <div class="env">
+    <span class="barra-nombre">Nicolás de la Cruz <span>· Construcción</span></span>
+    <a class="barra-cta" href="https://wa.me/5492613027771">Pedir presupuesto</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="env">
+      <div class="hero-grid">
+        <div>
+          <p class="rotulo">Constructora · Gran Mendoza</p>
+          <h1 class="marca">Nicolás <span>de la Cruz</span></h1>
+          <p class="hero-linea">Obra nueva, ampliaciones y remodelación. Más de 20 años dirigiendo obra en terreno, acá en Mendoza.</p>
+          <div class="acciones">
+            <a class="btn btn-wa" href="https://wa.me/5492613027771">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40 88.1 88.1 0 0 0 88 88 40 40 0 0 0 40-40 8 8 0 0 0-4.42-7.16ZM152 176a72.08 72.08 0 0 1-72-72 24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51 56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74 23 11.48A24 24 0 0 1 152 176ZM128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24Zm0 192a87.87 87.87 0 0 1-44.06-11.81 8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216Z"/></svg>
+              Pedime un presupuesto
+            </a>
+            <a class="btn" href="#obras">Ver obras</a>
+          </div>
+        </div>
+        <div class="hero-foto-marco">
+          <img class="hero-foto hueco" src="https://unsplash.com/photos/k6oQQl_OYKU/download?w=1600" alt="Campo arbolado al pie de la cordillera de los Andes, en Mendoza" width="1600" height="900">
+        </div>
+      </div>
+      <ul class="recorrido" aria-label="Zonas donde trabajamos">
+        <li>Chacras de Coria</li>
+        <li>Godoy Cruz</li>
+        <li>Guaymallén</li>
+        <li>Luján de Cuyo</li>
+        <li>Ciudad de Mendoza</li>
+        <li>Potrerillos</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="banda-cifras">
+    <div class="env">
+      <div class="cifras">
+        <div class="cifra"><strong>+20</strong><span>años de oficio</span></div>
+        <div class="cifra"><strong>60</strong><span>obras entregadas</span></div>
+        <div class="cifra"><strong>1</strong><span>responsable en obra</span></div>
+        <div class="cifra"><strong>$0</strong><span>la visita y el presupuesto</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="env">
+      <p class="rotulo">Servicios</p>
+      <h2 class="titulo">Qué hacemos</h2>
+      <p class="bajada">Del replanteo a la entrega de llaves, con presupuesto detallado por etapa.</p>
+      <ul class="servicios">
+        <li class="servicio"><span class="servicio-n">01</span><div><h3>Obra nueva</h3><p>Casas y locales desde el terreno: planos, permisos municipales, estructura antisísmica y final de obra.</p></div></li>
+        <li class="servicio"><span class="servicio-n">02</span><div><h3>Ampliaciones</h3><p>Plantas altas, dormitorios, quinchos y galerías con parral, atadas a lo que ya tenés construido.</p></div></li>
+        <li class="servicio"><span class="servicio-n">03</span><div><h3>Remodelación integral</h3><p>Cocinas, baños y ambientes completos, con instalación eléctrica, gas y sanitaria al día.</p></div></li>
+        <li class="servicio"><span class="servicio-n">04</span><div><h3>Obra civil y estructuras</h3><p>Platea, columnas, muros de contención, hormigón alisado, ladrillo visto y techos de chapa.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="obras">
+    <div class="env">
+      <p class="rotulo">Obras</p>
+      <div class="obras-cabeza">
+        <div>
+          <h2 class="titulo">Lo construido</h2>
+          <p class="bajada">Trabajos de los últimos años, todos con dirección propia en obra. Por ahora las fotos son ilustrativas; pronto subimos las de cada obra.</p>
+        </div>
+        <p class="obras-pista" aria-hidden="true">Deslizá →</p>
+      </div>
+      <ol class="obras" tabindex="0" aria-label="Obras entregadas, deslizá para ver más">
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/pPgUK3-0w4Y/download?w=1200" alt="Fachada de casa de ladrillo rojo visto con postigos blancos y techo oscuro" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">01 / 06</span><p class="obra-nombre">Vivienda unifamiliar</p><p class="obra-datos"><span>Chacras de Coria</span><span>2025</span><span class="m2">210 m²</span></p></figcaption>
+        </figure></li>
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/Fz-FzC5t0Q8/download?w=1200" alt="Casa de dos plantas en construcción, con estructura de hormigón y placas" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">02 / 06</span><p class="obra-nombre">Ampliación en planta alta</p><p class="obra-datos"><span>Godoy Cruz</span><span>2025</span><span class="m2">64 m²</span></p></figcaption>
+        </figure></li>
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/ydo8t1e1t9U/download?w=1200" alt="Casa de ladrillo visto con entrada de adoquines" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">03 / 06</span><p class="obra-nombre">Remodelación integral</p><p class="obra-datos"><span>Ciudad de Mendoza</span><span>2024</span><span class="m2">95 m²</span></p></figcaption>
+        </figure></li>
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/E8kZsxYquY8/download?w=1200" alt="Edificio de ladrillo visto con ventanas buhardilla y puerta roja" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">04 / 06</span><p class="obra-nombre">Local comercial</p><p class="obra-datos"><span>Guaymallén</span><span>2024</span><span class="m2">140 m²</span></p></figcaption>
+        </figure></li>
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/93TYtgVkGOo/download?w=1200" alt="Patio con pérgola, hogar de leña y cocina exterior" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">05 / 06</span><p class="obra-nombre">Quincho, galería y pileta</p><p class="obra-datos"><span>Luján de Cuyo</span><span>2023</span><span class="m2">55 m²</span></p></figcaption>
+        </figure></li>
+        <li class="obra"><figure>
+          <img class="obra-foto hueco" src="https://unsplash.com/photos/KDZBdPFTBfg/download?w=1200" alt="Vista aérea de una obra con fundaciones y bloques de hormigón" loading="lazy" width="1200" height="900"><span class="ilustrativa">Foto ilustrativa</span>
+          <figcaption><span class="obra-n">06 / 06</span><p class="obra-nombre">Muro de contención y platea</p><p class="obra-datos"><span>Potrerillos</span><span>2022</span><span class="m2">22 m lineales</span></p></figcaption>
+        </figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <div class="env">
+      <p class="rotulo">Quién está detrás</p>
+      <div class="nosotros">
+        <div class="nosotros-texto">
+          <h2 class="titulo">El que te presupuesta es el que está en la obra</h2>
+          <p>Más de veinte años levantando obra en el Gran Mendoza, con equipo propio y el corralón de siempre. Diego dirige cada obra en terreno: si querés, pasás por una que esté en marcha y lo ves trabajando.</p>
+          <p>Construcción pensada para zona sísmica y para el clima seco de acá: buena platea, buena estructura y terminaciones que aguantan.</p>
+        </div>
+        <div class="firma"><strong>Diego Nicolás de la Cruz</strong><span>Director de obra · +20 años de oficio</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones">
+    <div class="env">
+      <p class="rotulo">Clientes</p>
+      <h2 class="titulo">Lo que dicen</h2>
+      <p class="bajada">Tres obras, tres familias que lo volvieron a llamar.</p>
+      <div class="citas">
+        <blockquote><p>Entregó en la fecha que dijo y el presupuesto no se movió de lo pactado.</p><footer>Familia Ruiz — Chacras de Coria</footer></blockquote>
+        <blockquote><p>Nos explicó cada etapa y pudimos seguir viviendo en la casa mientras trabajaba.</p><footer>Marcela T. — Godoy Cruz</footer></blockquote>
+        <blockquote><p>Nos hizo la casa en 2019 y lo volvimos a llamar para el local.</p><footer>Hermanos Peralta — Guaymallén</footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="env">
+      <p class="rotulo">Contacto</p>
+      <h2 class="titulo">Contame tu proyecto</h2>
+      <p class="bajada">Mandame un WhatsApp con una foto del terreno o de lo que querés hacer y coordinamos la visita.</p>
+      <a class="btn btn-wa" href="https://wa.me/5492613027771">Escribime por WhatsApp</a>
+      <div class="datos">
+        <div class="dato"><b>Teléfono</b><a href="tel:+5492613027771">+54 9 261 302-7771</a></div>
+        <div class="dato"><b>Correo</b><a href="mailto:construccionesdelacruz@gmail.com">construccionesdelacruz@gmail.com</a></div>
+        <div class="dato"><b>Atención</b><span>Lunes a sábado, 8 a 19 h</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<hr class="filete">
+<footer class="pie">
+  <div class="env">
+    <span>Constructora Nicolás de la Cruz — Mendoza, Argentina</span>
+    <span>+54 9 261 302-7771</span>
+  </div>
+</footer>
+
+<a class="flotante" href="https://wa.me/5492613027771">
+  <svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40 88.1 88.1 0 0 0 88 88 40 40 0 0 0 40-40 8 8 0 0 0-4.42-7.16ZM152 176a72.08 72.08 0 0 1-72-72 24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51 56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.740 23 11.48A24 24 0 0 1 152 176ZM128 24a104 104 0 0 0-91.82 152.88l-11.350 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24Zm0 192a87.870 87.870 0 0 1-44.06-11.81 8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216Z"/></svg>
+  Escribime por WhatsApp
+</a>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"GeneralContractor",
+  "name":"Constructora Nicolás de la Cruz",
+  "founder":"Diego Nicolás de la Cruz",
+  "telephone":"+5492613027771",
+  "email":"construccionesdelacruz@gmail.com",
+  "areaServed":["Mendoza","Godoy Cruz","Guaymallén","Luján de Cuyo","Maipú","Chacras de Coria","Potrerillos"],
+  "address":{"@type":"PostalAddress","addressLocality":"Mendoza","addressCountry":"AR"},
+  "description":"Obra nueva, ampliaciones, remodelación integral y obra civil en el Gran Mendoza. Más de 20 años de experiencia.",
+  "openingHours":"Mo-Sa 08:00-19:00"
+}
+</script>
+
+</body>
+</html>
