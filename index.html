@@ -32,7 +32,7 @@
 <meta property="og:description" content="Obra nueva, ampliaciones y remodelación en el Gran Mendoza. Más de 20 años de oficio.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:image" content="https://unsplash.com/photos/k6oQQl_OYKU/download?w=1200">
+<meta property="og:image" content="https://oficinavirtual01.github.io/nicolasdelacruz/parque-nacional-cerro-aconcagua-mendoza-1024x709.jpg">
 <meta name="theme-color" content="#12132a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,6 +235,46 @@ blockquote footer{margin-top:12px;font-size:14px;color:var(--color-neutral-400)}
   .obra:first-child .obra-nombre{font-size:26px}
   .pie{padding-bottom:24px}
 }
+
+/* Ajustes responsive y portada local */
+.hero-grid > *, .nosotros > *, .servicio > *, .datos > *, .citas > * {min-width:0}
+.hero-foto {aspect-ratio:1024/709;object-fit:cover;object-position:center}
+.obras {overscroll-behavior-inline:contain}
+.obra {min-width:0}
+.acciones .btn {min-width:0;text-align:center}
+.barra-nombre {min-width:0}
+@media (max-width:599px){
+  .env {padding-inline:16px}
+  section {padding-block:48px}
+  .hero {padding:28px 0 0}
+  .barra .env {gap:8px;min-height:56px}
+  .barra-nombre {white-space:normal;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+  .barra-nombre span {display:none}
+  .barra-cta {flex:none;min-height:44px;padding:6px 10px;font-size:13px}
+  .marca {font-size:clamp(38px,12vw,72px);overflow-wrap:anywhere}
+  .hero-linea {font-size:18px}
+  .acciones {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .acciones .btn {width:100%;padding-inline:12px}
+  .hero-foto-marco {margin-top:24px}
+  .hero-foto {aspect-ratio:1024/709}
+  .recorrido {margin-top:12px;scroll-padding-inline:0}
+  .obras-cabeza {display:block}
+  .obras-pista {margin-bottom:12px}
+  .obras {margin-inline:-16px;padding-inline:16px;grid-auto-columns:86%;scroll-padding-inline:16px}
+  .cifras {gap:20px 12px}
+  .cifra strong {font-size:clamp(30px,9vw,48px)}
+  .contacto .btn {width:100%;text-align:center}
+  .flotante {right:12px;max-width:calc(100% - 24px);font-size:15px;min-height:48px;padding:10px 16px}
+  .pie {padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+@media (min-width:600px) and (max-width:959px){
+  .hero-foto {max-height:520px}
+  .barra-nombre {white-space:normal}
+}
+@media (min-width:960px){
+  .hero-foto {aspect-ratio:1024/709}
+}
+
 </style>
 </head>
 <body>
@@ -266,7 +306,7 @@ blockquote footer{margin-top:12px;font-size:14px;color:var(--color-neutral-400)}
           </div>
         </div>
         <div class="hero-foto-marco">
-          <img class="hero-foto hueco" src="https://unsplash.com/photos/k6oQQl_OYKU/download?w=1600" alt="Campo arbolado al pie de la cordillera de los Andes, en Mendoza" width="1600" height="900">
+          <img class="hero-foto hueco" src="parque-nacional-cerro-aconcagua-mendoza-1024x709.jpg" alt="Cerro Aconcagua nevado y paisaje cordillerano de Mendoza" width="1024" height="709" fetchpriority="high" decoding="async">
         </div>
       </div>
       <ul class="recorrido" aria-label="Zonas donde trabajamos">
